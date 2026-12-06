@@ -44,11 +44,13 @@ export const PLAN_LIMITS: Record<
   },
 }
 
-const RAW_API_URL = (
-  process.env.NEXT_API_URL ||
-  process.env.NEXT_PIXIG_API_URL ||
-  "http://localhost:8000/api/v1"
-).replace(/\/+$/, "")
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim()
+
+if (!configuredApiUrl) {
+  throw new Error("NEXT_PUBLIC_API_URL must be set in the frontend environment.")
+}
+
+const RAW_API_URL = configuredApiUrl.replace(/\/+$/, "")
 
 export const API_V1_URL = RAW_API_URL.endsWith("/api/v1")
   ? RAW_API_URL

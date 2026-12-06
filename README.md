@@ -112,9 +112,11 @@ The backend automatically initializes `pixig.db` and seeds the built-in demo mod
 ```bash
 cd frontend
 npm install
-echo "NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1" > .env.local
+cp .env.example .env.local
 npm run dev
 ```
+
+For Windows PowerShell, use `Copy-Item .env.example .env.local`.
 
 Open `http://localhost:3000` in your browser.
 

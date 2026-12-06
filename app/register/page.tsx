@@ -249,7 +249,7 @@ function RegisterPageContent() {
       }
     } catch {
       setErrorMessage(
-        "Could not reach the Pixig backend on http://localhost:8000."
+        `Could not reach the Pixig backend at ${API_BASE_URL}.`
       )
     } finally {
       setIsSubmitting(false)
