@@ -45,8 +45,8 @@ export const PLAN_LIMITS: Record<
 }
 
 const RAW_API_URL = (
-  process.env.NEXT_PUBLIC_API_URL ||
-  process.env.NEXT_PUBLIC_PIXIG_API_URL ||
+  process.env.NEXT_API_URL ||
+  process.env.NEXT_PIXIG_API_URL ||
   "http://localhost:8000/api/v1"
 ).replace(/\/+$/, "")
 
